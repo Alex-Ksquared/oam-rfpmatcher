@@ -71,6 +71,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "drizzle-kit": "^0.31.11",
+    "jszip": "^3.10.2",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",

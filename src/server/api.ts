@@ -24,7 +24,7 @@ export function route<B extends z.ZodType = z.ZodUndefined, Q extends z.ZodType 
       const user = await getCurrentUser();
       if (!user) throw new AppError("unauthorized", "Sign in to continue.");
       if (options.permission) assertCan(user, options.permission);
-      const ids = await params;
+      const ids = (await params) ?? {};
       for (const [key, value] of Object.entries(ids)) {
         if (!z.uuid().safeParse(value).success) throw new AppError("not_found", `No record matches this ${key}.`);
       }

@@ -1,0 +1,171 @@
+Request for Proposal: Domestic Small-Cap Growth Equity Investment Management Services
+
+Prairie Example Public Employees Retirement System
+
+Sample data. This retirement system is fictional and this document was written for demonstration only.
+
+RFP ID: SAMPLE-2027-014
+
+Strategy: Small-Cap Opportunities
+
+Issued: January 11, 2027
+
+Due date: February 26, 2027
+
+Submission contact: Procurement Desk, procurement@prairie-example.test
+
+Instructions to Respondents
+
+Answer every question in the order issued. Keep the section and question numbers shown in this document.
+
+Where a length limit is stated, responses that exceed it may not be scored.
+
+Submit one electronic copy to the submission contact by the due date.
+
+I. Summary Information
+
+1. Provide a one-paragraph summary of the firm and the strategy proposed for this mandate.
+
+Please limit your response to 5 sentences or less.
+
+2. State the name, title, telephone number and email address of the person authorized to bind the firm to this proposal.
+
+3. Does the firm meet the minimum qualifications of being a registered investment adviser under the Investment Advisers Act of 1940?
+
+II. General Information
+
+1. Provide the firm's legal name, headquarters address and the location of all other offices.
+
+2. Provide a brief history of the firm, including the year it was founded and any changes in name or structure.
+
+3. Describe the ownership structure of the firm.
+
+(a) Identify each owner with an interest of 5% or more.
+
+(b) Describe any change in ownership during the past five years.
+
+(c) Describe any change in ownership that is planned or anticipated.
+
+III. Firm Information
+
+1. Provide total firm assets under management and assets under management by vehicle type as of the most recent quarter-end. Complete the table below.
+
+| Vehicle type | Number of accounts | Assets (USD millions) |
+| --- | --- | --- |
+| Separate accounts |  |  |
+| Commingled funds |  |  |
+| Mutual funds |  |  |
+| Other |  |  |
+| Total |  |  |
+
+2. How many people does the firm employ, and how many are investment professionals? Provide a table of personnel by function.
+
+3. List the accounts gained and lost in the proposed strategy during each of the past three years, and explain the reasons for any losses.
+
+4. Describe the firm's approach to client service, including reporting frequency and the availability of portfolio managers for meetings.
+
+5. Describe the firm's approach to diversity, equity and inclusion in recruiting, retention and promotion.
+
+IV. Compliance and Operational Information
+
+1. Describe the firm's compliance program and the reporting line of the Chief Compliance Officer.
+
+2. Has the firm, or any of its principals or employees, been the subject of any litigation, regulatory action or investigation in the past ten years? If so, explain.
+
+3. Describe the firm's code of ethics, including its policy on personal securities trading.
+
+4. Describe the firm's proxy voting policy and how conflicts of interest are resolved.
+
+5. Describe the levels of errors and omissions, fiduciary liability and cyber insurance coverage carried by the firm.
+
+6. Attach a copy of the firm's most recent Form ADV Parts 1 and 2A.
+
+V. Product Information
+
+1. What is the benchmark for the proposed strategy, and why is it appropriate?
+
+2. What is the estimated capacity of the proposed strategy, and at what asset level would it close to new investors?
+
+3. What investment vehicles are available for the proposed strategy, and what is the minimum account size for each?
+
+4. Can the firm apply an exclusion list to this mandate that prohibits holdings in tobacco and civilian firearms manufacturers? Describe how the restriction would be coded and monitored.
+
+VI. Investment Team
+
+1. Identify the members of the investment team responsible for the proposed strategy. Complete the table below.
+
+| Name | Title | Role on the strategy | Years with firm | Years of experience |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+2. Describe any departures from or additions to the investment team during the past three years.
+
+3. How are investment professionals compensated, and how is compensation aligned with client results?
+
+4. Describe the succession plan for the lead portfolio manager of the proposed strategy.
+
+VII. Investment Philosophy & Process
+
+1. Describe your investment philosophy and the market inefficiency you seek to exploit.
+
+Your response must be no more than 250 words.
+
+2. Describe your investment process from idea generation through portfolio inclusion.
+
+(a) Describe how the investable universe is defined and screened.
+
+(b) Describe the fundamental research performed on each candidate.
+
+(c) Describe who makes the final decision to buy a security.
+
+3. Describe your sell discipline.
+
+4. What sources of research do you use, and what proportion is generated internally?
+
+5. Describe any use of artificial intelligence or machine learning in the investment process, including the controls that govern it.
+
+6. How are environmental, social and governance factors considered in the investment process?
+
+7. Describe how the firm would report portfolio alignment with a net-zero climate transition pathway, including the carbon accounting methodology used.
+
+VIII. Portfolio Construction & Risk Management
+
+1. Describe how portfolios are constructed, including position sizing and the typical number of holdings.
+
+2. What limits apply to sector weights, individual positions and cash?
+
+3. Describe your approach to risk management.
+
+(a) Describe the risk measures monitored and how often they are reviewed.
+
+(b) Describe who is responsible for risk oversight independent of the portfolio managers.
+
+4. Describe your trading process and how you seek best execution in less liquid small-cap stocks.
+
+IX. Performance and Characteristics
+
+1. Does the firm claim compliance with the GIPS standards? If so, has the firm been verified, and by whom?
+
+2. Provide annualized gross and net returns for the strategy composite for the one-, three-, five- and ten-year periods ended at the most recent quarter-end.
+
+3. Describe the market environments in which the strategy would be expected to outperform and underperform its benchmark.
+
+4. Provide current portfolio characteristics, including weighted average market capitalization, price-to-earnings ratio, earnings growth and turnover.
+
+X. Fees
+
+1. Provide the proposed fee schedule for a separate account of $50 million.
+
+2. Is the firm willing to offer a performance-based fee?
+
+3. Will the firm agree to a most favored nation clause for this mandate?
+
+XI. IT & Cybersecurity
+
+1. Describe the firm's information security program and the framework on which it is based.
+
+2. Describe the firm's business continuity and disaster recovery plans, and state when they were last tested.
+
+3. Has the firm experienced a cybersecurity breach in the past five years?

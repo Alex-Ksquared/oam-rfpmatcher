@@ -130,7 +130,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
 export const Tabs = T.Root;
 export const TabsList = ({ className, ...props }: ComponentProps<typeof T.List>) => <T.List className={cn("flex gap-5 overflow-x-auto border-b border-line", className)} {...props} />;
 export const TabsTrigger = ({ className, ...props }: ComponentProps<typeof T.Trigger>) => (
-  <T.Trigger className={cn("-mb-px whitespace-nowrap border-b-2 border-transparent py-2 text-sm font-medium text-ink-3 hover:text-ink data-[state=active]:border-navy data-[state=active]:text-ink", className)} {...props} />
+  <T.Trigger className={cn("-mb-px whitespace-nowrap border-b-2 border-transparent py-2 text-sm font-medium text-ink-3 -outline-offset-2 hover:text-ink data-[state=active]:border-navy data-[state=active]:text-ink", className)} {...props} />
 );
 export const TabsContent = T.Content;
 

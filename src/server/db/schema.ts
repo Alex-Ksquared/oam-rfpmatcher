@@ -107,7 +107,7 @@ export const stagingPairs = pgTable("staging_pairs", {
   answerBlocks: jsonb("answer_blocks").$type<Block[]>().notNull().default([]),
   limits: jsonb("limits").$type<Limits>().notNull().default({}),
   responseType: text("response_type").$type<ResponseType>().notNull().default("narrative"),
-  metadata: jsonb("metadata").$type<{ category?: string; strategyId?: string | null; asOfDate?: string | null; page?: number | null; ownerId?: string | null; flags?: string[]; sourceRange?: [number, number] }>().notNull().default({}),
+  metadata: jsonb("metadata").$type<{ category?: string; strategyId?: string | null; asOfDate?: string | null; page?: number | null; ownerId?: string | null; flags?: string[]; sourceRange?: [number, number]; /** Reasons the answer is time-sensitive, after Claude checked the pattern matches. */ timeSensitive?: string[] }>().notNull().default({}),
   confidence: doublePrecision("confidence").notNull().default(0.5),
   reviewState: text("review_state").$type<"pending" | "accepted" | "dropped" | "committed">().notNull().default("pending"),
   createdAt: createdAt(),
