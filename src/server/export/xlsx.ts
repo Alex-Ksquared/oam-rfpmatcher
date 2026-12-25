@@ -158,7 +158,7 @@ function responseSheet(book: ExcelJS.Workbook, model: ExportModel, argb: string)
     });
   }
   header(sheet, argb);
-  sheet.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: sheet.columnCount } };
+  sheet.autoFilter = { from: { row: 1, column: 1 }, to: { row: sheet.rowCount, column: sheet.columnCount } };
   printSetup(sheet, true, true);
 }
 
@@ -182,6 +182,6 @@ function provenanceSheet(book: ExcelJS.Workbook, model: Extract<ExportModel, { m
   }
   header(sheet, argb);
   sheet.getRow(1).height = 34;
-  sheet.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: sheet.columnCount } };
+  sheet.autoFilter = { from: { row: 1, column: 1 }, to: { row: sheet.rowCount, column: sheet.columnCount } };
   printSetup(sheet, true, true);
 }

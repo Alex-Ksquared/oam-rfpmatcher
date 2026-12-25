@@ -23,6 +23,8 @@ export const env = {
   },
   get allowedDomains() { return (read("ALLOWED_EMAIL_DOMAINS") ?? "oberweis.net").split(",").map((d) => d.trim().toLowerCase().replace(/^@/, "")).filter(Boolean); },
   get bootstrapAdmin() { return read("BOOTSTRAP_ADMIN_EMAIL")?.toLowerCase(); },
+  /** Lets the first admin sign in when neither email nor SSO is configured yet. */
+  get bootstrapPassword() { return read("BOOTSTRAP_ADMIN_PASSWORD"); },
   get s3() {
     const bucket = read("S3_BUCKET");
     return bucket ? { bucket, endpoint: read("S3_ENDPOINT"), region: read("S3_REGION") ?? "us-east-1", accessKeyId: read("S3_ACCESS_KEY_ID"), secretAccessKey: read("S3_SECRET_ACCESS_KEY") } : null;

@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports: ["3000:3000"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: postgres://oam:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/oam
+    volumes: ["files:/data"]
+    depends_on: { db: { condition: service_healthy } }
+  db:
+    image: pgvector/pgvector:pg16
+    environment: { POSTGRES_USER: oam, POSTGRES_DB: oam, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U oam"], interval: 3s, retries: 20 }
+volumes: { files: {}, db: {} }

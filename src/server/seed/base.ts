@@ -1,4 +1,5 @@
 import "server-only";
+import { eq } from "drizzle-orm";
 import { p } from "@/lib/blocks";
 import type { Block, Role } from "@/lib/types";
 import { PLACEHOLDER } from "@/lib/verify";
@@ -53,6 +54,11 @@ const BOILERPLATE: { key: string; label: string; blocks: Block[] }[] = [
 export async function seedBase(db: Db): Promise<void> {
   await db.insert(t.settings).values({ id: 1, brand: DEFAULT_BRAND, exportDefaults: DEFAULT_EXPORT }).onConflictDoNothing();
   for (const domain of env.allowedDomains) await db.insert(t.allowlist).values({ pattern: `@${domain}`, note: "Configured domain" }).onConflictDoNothing();
+  if (env.bootstrapAdmin && env.bootstrapPassword) {
+    if (env.bootstrapPassword.length < 12) throw new Error("BOOTSTRAP_ADMIN_PASSWORD must be at least 12 characters.");
+    const [existing] = await db.select({ id: t.users.id }).from(t.users).where(eq(t.users.email, env.bootstrapAdmin));
+    if (!existing) await db.insert(t.users).values({ email: env.bootstrapAdmin, name: env.bootstrapAdmin.split("@")[0]!, role: "admin", passwordHash: await hashPassword(env.bootstrapPassword) });
+  }
   if (env.bootstrapAdmin) await db.insert(t.allowlist).values({ pattern: env.bootstrapAdmin, note: "First administrator", defaultRole: "admin" }).onConflictDoNothing();
   for (const b of BOILERPLATE) await db.insert(t.boilerplate).values(b).onConflictDoNothing();
 
@@ -66,7 +72,7 @@ export async function seedBase(db: Db): Promise<void> {
   if (env.demoMode) {
     for (const user of DEMO_USERS) {
       const inserted = await db.insert(t.users).values(user).onConflictDoNothing().returning({ id: t.users.id });
-      if (inserted[0]) { const { eq } = await import("drizzle-orm"); await db.update(t.users).set({ passwordHash: await hashPassword(DEMO_PASSWORD) }).where(eq(t.users.id, inserted[0].id)); }
+      if (inserted[0]) await db.update(t.users).set({ passwordHash: await hashPassword(DEMO_PASSWORD) }).where(eq(t.users.id, inserted[0].id));
     }
   }
 }

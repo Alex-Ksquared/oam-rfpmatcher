@@ -42,6 +42,12 @@ function scan(blocks: SourceBlock[], kind: DocumentKind, skipBoilerplate: boolea
     const computed = block.label && block.label !== "•" ? parseLabel(`${block.label} x`).label : null;
     if (computed) return { block, label: { ...computed, raw: block.label!, number: block.label!.replace(/[.:]+$/, "") }, text: block.text.trim() };
     if (block.kind === "list_item") return { block, label: { raw: "•", type: "bullet", number: "", depth: 1, ordinal: 0, prefix: "" }, text: block.text.trim() };
+    // "3  Describe…" in a styled question header is numbered even without a period. In body text a bare number is just a number.
+    const bare = block.bold || block.shaded || block.kind === "heading" ? /^(\d{1,3})\s+(\S[\s\S]*)$/.exec(block.text.trim()) : null;
+    if (bare && isQuestionText(bare[2]!)) {
+      const { label } = parseLabel(`${bare[1]}. x`);
+      if (label) return { block, label: { ...label, raw: bare[1]!, number: bare[1]! }, text: bare[2]! };
+    }
     const { label, rest } = parseLabel(block.text);
     // "I am", "A. Smith" and years are not numbering.
     if (!label || !rest) return { block, label: label && !rest ? label : null, text: rest || block.text.trim() };

@@ -42,6 +42,15 @@ describe("client-ready content", () => {
     for (const leak of LEAKS) expect(text).not.toContain(leak);
     expect(JSON.stringify(model("internal"))).toContain("SECRET-SOURCE");
   });
+  it("removes match references from markers that survive an override", () => {
+    const f = fixture();
+    const answered = f.questions.find((q) => q.answer)!;
+    answered.answer!.blocks = [p("Capacity is limited [VERIFY: confirm this applies; adapted from Match #1] and [VERIFY: total from SECRET-SOURCE Consultant DDQ].")];
+    const client = JSON.stringify(model("client", f));
+    expect(client).toContain("[VERIFY: confirm this applies]");
+    expect(client).not.toMatch(/Match #|SECRET-SOURCE/);
+    expect(JSON.stringify(model("internal", f))).toContain("adapted from Match #1");
+  });
   it("keeps every printed question number exactly", () => {
     const numbers = (mode: "client" | "internal") => model(mode).sections.flatMap((s) => s.groups.flatMap((g) => g.questions.map((q) => q.number)));
     expect(numbers("client")).toEqual(numbers("internal"));

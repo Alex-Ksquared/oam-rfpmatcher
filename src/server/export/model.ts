@@ -1,9 +1,9 @@
-import { isEmpty, p } from "@/lib/blocks";
+import { isEmpty, mapText, p } from "@/lib/blocks";
 import { describeLimits } from "@/lib/limits";
 import { bandFor } from "@/lib/score";
 import { squash } from "@/lib/text";
 import { APPENDIX_LABELS, type AppendixKey, type Block, type Brand, type ExportMode, type MatchBand, type QuestionStatus } from "@/lib/types";
-import { findVerifyMarkers, formatDate } from "@/lib/verify";
+import { findVerifyMarkers, formatDate, VERIFY_PATTERN } from "@/lib/verify";
 import type { LoadedQuestion, ProjectBundle } from "./load";
 
 export const FIRM = "Oberweis Asset Management";
@@ -77,7 +77,7 @@ export function buildExportModel(bundle: ProjectBundle, options: { mode: ExportM
     certification: narrative.certification,
     stats: { total: questions.length, answered: questions.filter((q) => q.answered).length },
   };
-  if (!internal) return { ...base, mode: "client" };
+  if (!internal) return { ...stripProvenance(base, bundle), mode: "client" };
   const by = (s: QuestionStatus) => bundle.questions.filter((q) => q.status === s).length;
   return {
     ...(base as Omit<InternalModel, "mode" | "internalStats">), mode: "internal",
@@ -86,6 +86,26 @@ export function buildExportModel(bundle: ProjectBundle, options: { mode: ExportM
       openVerify: bundle.questions.reduce((n, q) => n + (q.answer ? findVerifyMarkers(q.answer.blocks).length : 0), 0),
       overLimit: bundle.questions.filter((q) => q.answer?.limitStatus.over).length,
     },
+  };
+}
+
+/**
+ * Markers survive in a client file only when Compliance overrides the checklist. Even then, a marker that
+ * points at a match or a past response is reduced to a bare [VERIFY], because sources are internal.
+ */
+function stripProvenance(base: Base<ExportQuestion>, bundle: ProjectBundle): Base<ExportQuestion> {
+  const sources = new Set(bundle.questions.flatMap((q) => [...q.matches.map((m) => m.sourceTitle), ...(q.answer?.sourcesUsed.flatMap((s) => (s.kind === "pair" ? [s.label] : [])) ?? [])]).filter(Boolean).map((s) => s.toLowerCase()));
+  const clean = (text: string) => text.replace(VERIFY_PATTERN, (marker) => {
+    const kept = marker.replace(/[;,]?\s*(?:see|adapted from|from|source:?)?\s*Match #\d+/gi, "");
+    return [...sources].some((s) => kept.toLowerCase().includes(s)) ? "[VERIFY]" : kept;
+  });
+  const blocks = (b: Block[]) => mapText(b, clean);
+  return {
+    ...base,
+    letter: { ...base.letter, body: blocks(base.letter.body) },
+    executiveSummary: base.executiveSummary && blocks(base.executiveSummary),
+    sections: base.sections.map((s) => ({ ...s, groups: s.groups.map((g) => ({ ...g, questions: g.questions.map((q) => ({ ...q, answer: blocks(q.answer) })) })) })),
+    appendices: base.appendices.map((a) => ({ ...a, blocks: blocks(a.blocks) })),
   };
 }
 

@@ -5,7 +5,7 @@ const KEYWORDS: [Category, [RegExp, number][]][] = [
   ["Ownership", [[/\bownership\b|\bowners?\b|\bshareholders?\b|\bparent compan|\bequity (?:interest|stake|holders?)\b|\bowned\b/i, 4], [/\bsuccession of ownership\b|\bemployee[- ]owned\b/i, 3]]],
   ["Investment Team & Biographies", [[/\bbiograph|\bresumes?\b|\bportfolio managers?\b(?!.*meeting)|\binvestment team\b/i, 3], [/\bteam members?\b|\bkey (?:investment )?(?:professionals|person)|\bsuccession plan\b|\bdepartures?\b/i, 2]]],
   ["Personnel & Staffing", [[/\bemployees\b|\bheadcount\b|\bstaff(?:ing)?\b|\bpersonnel\b|\bpeople\b.*\bemploy\b/i, 3], [/\bcompensat|\bturnover of (?:staff|personnel)|\brecruit|\bretention\b|\bincentive/i, 3]]],
-  ["DEI", [[/\bdiversity\b|\bequity,? and inclusion\b|\bDE&?I\b|\binclusion\b|\bwomen\b|\bminorit/i, 6]]],
+  ["DEI", [[/\bdiversity\b|\binclusion (?:program|initiative|polic|effort)|\bequity,? and inclusion\b|\bDE&?I\b|\bwomen\b|\bminorit/i, 6]]],
   ["ESG / Responsible Investment", [[/\bESG\b|\benvironmental, social\b|\bresponsible invest|\bsustainab(?:le|ility) (?:invest|factor|report)|\bclimate\b|\bnet[- ]zero\b|\bcarbon\b|\bPRI\b|\bstewardship\b|\btobacco\b|\bfirearms\b|\bexclusion list\b/i, 6]]],
   ["Investment Philosophy", [[/\bphilosophy\b|\binefficienc|\binvestment beliefs?\b|\bcompetitive advantage\b/i, 5]]],
   ["Investment Process & Research", [[/\binvestment process\b|\bidea generation\b|\bsell discipline\b|\bstock selection\b|\bscreen(?:ed|ing|s)?\b|\bAperture\b|\bbuy (?:and|or) sell\b/i, 4], [/\bresearch\b|\bvaluation\b|\buniverse\b|\bartificial intelligence\b|\bmachine learning\b|\bsell\b/i, 2]]],

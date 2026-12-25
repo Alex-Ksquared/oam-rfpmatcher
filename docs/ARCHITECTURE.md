@@ -31,7 +31,7 @@ Postgres + pgvector. With no `DATABASE_URL`, the app runs on **PGlite** (Postgre
 | `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Object storage; unset uses local disk |
 | `SMTP_URL`, `MAIL_FROM` | Magic-link email |
 | `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` | Optional SSO |
-| `ALLOWED_EMAIL_DOMAINS`, `BOOTSTRAP_ADMIN_EMAIL` | Access; default domain `oberweis.net` |
+| `ALLOWED_EMAIL_DOMAINS`, `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` | Access; default domain `oberweis.net` |
 | `CHROMIUM_PATH` | Browser used for PDF rendering |
 
 ## Adapter interfaces
