@@ -159,7 +159,7 @@ export async function draftExecutiveSummary(projectId: string, userId: string | 
       const row = approved.find((r) => r.q.category === category && !used.has(r.q.id) && r.a.contentBlocks.some((b) => b.type === "paragraph"));
       if (!row) return [];
       used.add(row.q.id);
-      const sentences = splitSentences(blocksToText(row.a.contentBlocks.filter((b) => b.type === "paragraph"))).map((s) => s.replace(/^\([a-z]\)\s*/, "")).filter((s) => !findVerifyMarkers(s).length && !/:$/.test(s)).slice(0, 3);
+      const sentences = row.a.contentBlocks.filter((b) => b.type === "paragraph").flatMap((b) => splitSentences(blocksToText([b]))).map((s) => s.replace(/^\([a-z]\)\s*/, "")).filter((s) => !findVerifyMarkers(s).length && !/:$/.test(s)).slice(0, 3);
       return sentences.length ? [p(sentences.join(" "))] : [];
     });
     blocks = [
